@@ -2,4 +2,12 @@ fastapi==0.115.6
 uvicorn[standard]==0.34.0
 psycopg[binary]==3.2.3
 numpy==1.26.4
-scikit-learn==1.5.2
+# STUDENT FIX: model/iris_model.pkl was pickled with scikit-learn 1.7.2 (the
+# notebook installs the latest sklearn). With 1.5.2 the model still loads, but
+# sklearn warns about the version mismatch on every startup — pinning 1.7.2
+# matches the artifact and removes the InconsistentVersionWarning.
+scikit-learn==1.7.2
+# STUDENT ADDITION: main.py imports dotenv directly; uvicorn[standard] happens
+# to ship python-dotenv as an extra, but listing it explicitly keeps the
+# dependency honest and the build reproducible.
+python-dotenv==1.2.2

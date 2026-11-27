@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# The assignment requires api/.env (dummy local Compose credentials) to be
+# part of the repository, so re-include it — this overrides the ".env" rule above:
+!api/.env
